@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
+import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -29,6 +30,7 @@ import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.budgetec.MainActivity
+import com.budgetec.R
 import com.budgetec.data.AppContainer
 import com.budgetec.util.Formatters
 import kotlinx.coroutines.Dispatchers
@@ -71,13 +73,13 @@ class BudgetecWidget : GlanceAppWidget() {
                 }
                 Spacer(GlanceModifier.height(10.dp))
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    BillButton(GlanceModifier.defaultWeight(), 2000, Color(0xFF3B82F6))
+                    BillButton(GlanceModifier.defaultWeight(), 2000, R.drawable.widget_bill_2000)
                     Spacer(GlanceModifier.width(8.dp))
-                    BillButton(GlanceModifier.defaultWeight(), 1000, Color(0xFF10B981))
+                    BillButton(GlanceModifier.defaultWeight(), 1000, R.drawable.widget_bill_1000)
                 }
                 Spacer(GlanceModifier.height(8.dp))
                 Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    BillButton(GlanceModifier.defaultWeight(), 500, Color(0xFF8B5CF6))
+                    BillButton(GlanceModifier.defaultWeight(), 500, R.drawable.widget_bill_500)
                     Spacer(GlanceModifier.width(8.dp))
                     CustomButton(GlanceModifier.defaultWeight())
                 }
@@ -87,7 +89,7 @@ class BudgetecWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun BillButton(modifier: GlanceModifier, denomination: Int, color: Color) {
+private fun BillButton(modifier: GlanceModifier, denomination: Int, backgroundRes: Int) {
     val context = LocalContext.current
     val intent = Intent(context, MainActivity::class.java).apply {
         putExtra(MainActivity.EXTRA_BILL, denomination)
@@ -95,7 +97,7 @@ private fun BillButton(modifier: GlanceModifier, denomination: Int, color: Color
     Box(
         modifier = modifier
             .clickable(actionStartActivity(intent))
-            .background(ColorProvider(color))
+            .background(ImageProvider(backgroundRes))
             .padding(vertical = 14.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -119,7 +121,7 @@ private fun CustomButton(modifier: GlanceModifier) {
     Box(
         modifier = modifier
             .clickable(actionStartActivity(intent))
-            .background(ColorProvider(Color(0xFF111827)))
+            .background(ImageProvider(R.drawable.widget_plus))
             .padding(vertical = 14.dp),
         contentAlignment = Alignment.Center
     ) {

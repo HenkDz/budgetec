@@ -42,7 +42,7 @@ Fixed preset list (no CRUD): **Food, Transport, Home, Phone, Health, Other**. St
 ## 4. Screens (bottom nav: Today · Calendar · History · Budget)
 
 ### 4.0 Visual style (added 2026-08-02)
-Approved mockup look: bill buttons use vertical gradients (2000: #1E40AF→#3B82F6, 1000: #065F46→#10B981, 500: #5B21B6→#8B5CF6) with 16dp corners; the budget card uses a green gradient (#10B981→#047857); keypad keys are 14dp rounded with soft shadow; transaction rows are 16dp rounded. (Glance 1.1 widgets cannot render gradients — flat colors there.)
+Approved mockup look: bill buttons use vertical gradients (2000: #1E40AF→#3B82F6, 1000: #065F46→#10B981, 500: #5B21B6→#8B5CF6) with 16dp corners; the budget card uses a green gradient (#10B981→#047857); keypad keys are 14dp rounded with soft shadow; transaction rows are 16dp rounded. The widget renders the same look via gradient **shape drawables** fed to `GlanceModifier.background(ImageProvider(resId))` (14dp corner radius; Glance 1.1 has no Brush support, so drawables are the mechanism).
 
 ### 4.1 Today (home)
 - Budget card: month name, **left** (big), budget & spent figures, progress bar (spent/budget). If no budget set for the month, a "Set budget" prompt card instead (spending still tracked).
