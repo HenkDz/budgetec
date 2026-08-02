@@ -8,10 +8,14 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.lifecycle.lifecycleScope
 import com.budgetec.data.AppContainer
 import com.budgetec.ui.MainScreen
 import com.budgetec.ui.Screen
 import com.budgetec.ui.theme.BudgetecTheme
+import com.budgetec.widget.BudgetecWidget
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private var screen by mutableStateOf<Screen>(Screen.Today)
@@ -25,7 +29,15 @@ class MainActivity : ComponentActivity() {
                     screen = screen,
                     onNavigate = { screen = it },
                     repository = AppContainer.get(this),
-                    snackbarHostState = snackbarHostState
+                    snackbarHostState = snackbarHostState,
+                    onDataChanged = {
+                        lifecycleScope.launch {
+                            val manager = GlanceAppWidgetManager(this@MainActivity)
+                            manager.getGlanceIds(BudgetecWidget::class.java).forEach { id ->
+                                BudgetecWidget().update(this@MainActivity, id)
+                            }
+                        }
+                    }
                 )
             }
         }
