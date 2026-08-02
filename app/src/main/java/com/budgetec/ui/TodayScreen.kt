@@ -196,7 +196,7 @@ fun TransactionRow(tx: Transaction) {
             Spacer(Modifier.size(10.dp))
             Column {
                 Text(
-                    text = tx.category ?: "Cashout",
+                    text = if (tx.type == TYPE_CASHOUT) "Cashout" else (tx.category ?: "Purchase"),
                     fontWeight = FontWeight.SemiBold,
                     style = MaterialTheme.typography.bodyMedium
                 )

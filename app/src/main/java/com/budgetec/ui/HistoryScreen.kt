@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.budgetec.data.AppRepository
 import com.budgetec.data.CATEGORIES
+import com.budgetec.data.TYPE_CASHOUT
 import com.budgetec.data.Transaction
 import com.budgetec.util.Formatters
 import kotlinx.coroutines.launch
@@ -115,7 +116,11 @@ fun HistoryScreen(
                         ) {
                             Row(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(tx.category ?: "Cashout", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+                                    Text(
+                                        if (tx.type == TYPE_CASHOUT) "Cashout" else (tx.category ?: "Purchase"),
+                                        fontWeight = FontWeight.SemiBold,
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
                                     Text(Formatters.timeOf(tx.createdAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                                 Text(Formatters.formatDzd(tx.amount), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyLarge)
