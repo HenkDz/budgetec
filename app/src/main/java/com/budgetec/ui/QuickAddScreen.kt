@@ -217,7 +217,11 @@ fun QuickAddScreen(
             Text("Category (optional)", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 CATEGORIES.forEach { c ->
-                    FilterChip(selected = category == c, onClick = { category = if (category == c) null else c }, label = { Text(c) })
+                    CategoryChip(
+                        category = c,
+                        selected = category == c,
+                        onClick = { category = if (category == c) null else c }
+                    )
                 }
             }
             Spacer(Modifier.height(8.dp))

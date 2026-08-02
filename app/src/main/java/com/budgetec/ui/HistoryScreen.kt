@@ -23,7 +23,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -151,7 +150,11 @@ fun HistoryScreen(
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     CATEGORIES.forEach { c ->
-                        FilterChip(selected = category == c, onClick = { category = if (category == c) null else c }, label = { Text(c) })
+                        CategoryChip(
+                            category = c,
+                            selected = category == c,
+                            onClick = { category = if (category == c) null else c }
+                        )
                     }
                 }
                 Spacer(Modifier.height(8.dp))

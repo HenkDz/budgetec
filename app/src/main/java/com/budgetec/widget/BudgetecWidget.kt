@@ -46,7 +46,7 @@ class BudgetecWidget : GlanceAppWidget() {
             Column(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(ColorProvider(Color(0xFF059669)))
+                    .background(ColorProvider(Color.White))
                     .padding(12.dp)
             ) {
                 Row(
@@ -57,7 +57,7 @@ class BudgetecWidget : GlanceAppWidget() {
                         text = "BUDGETEC",
                         modifier = GlanceModifier.defaultWeight(),
                         style = TextStyle(
-                            color = ColorProvider(Color.White),
+                            color = ColorProvider(Color(0xFF047857)),
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -65,7 +65,7 @@ class BudgetecWidget : GlanceAppWidget() {
                     Text(
                         text = "${Formatters.formatDzd(left)} DZD left",
                         style = TextStyle(
-                            color = ColorProvider(Color.White),
+                            color = ColorProvider(Color(0xFF1F2937)),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
                         )

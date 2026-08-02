@@ -44,15 +44,6 @@ import com.budgetec.util.Formatters
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-private val CategoryColors = mapOf(
-    "Food" to Color(0xFFF59E0B),
-    "Transport" to Color(0xFF3B82F6),
-    "Home" to Color(0xFFEF4444),
-    "Phone" to Color(0xFF8B5CF6),
-    "Health" to Color(0xFF10B981),
-    "Other" to Color(0xFF64748B)
-)
-
 private val BudgetGradient = Brush.verticalGradient(listOf(Color(0xFF10B981), Color(0xFF047857)))
 
 @Composable
