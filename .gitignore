@@ -8,3 +8,7 @@ captures/
 .externalNativeBuild/
 .cxx/
 .superpowers/
+# Release signing key — back these up, never commit
+keystore/
+keystore.properties
+/dist/
