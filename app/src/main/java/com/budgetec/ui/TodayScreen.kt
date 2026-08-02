@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -32,6 +33,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -50,6 +52,8 @@ private val CategoryColors = mapOf(
     "Health" to Color(0xFF10B981),
     "Other" to Color(0xFF64748B)
 )
+
+private val BudgetGradient = Brush.verticalGradient(listOf(Color(0xFF10B981), Color(0xFF047857)))
 
 @Composable
 fun TodayScreen(repository: AppRepository, onNavigate: (Screen) -> Unit) {
@@ -91,7 +95,12 @@ fun TodayScreen(repository: AppRepository, onNavigate: (Screen) -> Unit) {
         Spacer(Modifier.height(12.dp))
 
         if (budget == null) {
-            Card(onClick = { showBudgetDialog = true }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
+            Card(
+                onClick = { showBudgetDialog = true },
+                modifier = Modifier.background(BudgetGradient, RoundedCornerShape(16.dp)),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.Transparent)
+            ) {
                 Text(
                     text = "Set ${Formatters.monthLabel(currentYm)} budget →",
                     modifier = Modifier.padding(16.dp),
@@ -101,7 +110,11 @@ fun TodayScreen(repository: AppRepository, onNavigate: (Screen) -> Unit) {
                 )
             }
         } else {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary)) {
+            Card(
+                modifier = Modifier.background(BudgetGradient, RoundedCornerShape(16.dp)),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.Transparent)
+            ) {
                 Column(Modifier.padding(16.dp)) {
                     Text(
                         text = "${Formatters.monthLabel(currentYm).uppercase()} BUDGET",
@@ -176,7 +189,11 @@ fun TodayScreen(repository: AppRepository, onNavigate: (Screen) -> Unit) {
 
 @Composable
 fun TransactionRow(tx: Transaction) {
-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)) {
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically

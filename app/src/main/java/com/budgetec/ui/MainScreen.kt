@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -39,6 +40,12 @@ fun MainScreen(
                         label = { Text("Today") }
                     )
                     NavigationBarItem(
+                        selected = screen == Screen.Calendar,
+                        onClick = { onNavigate(Screen.Calendar) },
+                        icon = { Icon(Icons.Default.DateRange, contentDescription = null) },
+                        label = { Text("Calendar") }
+                    )
+                    NavigationBarItem(
                         selected = screen == Screen.History,
                         onClick = { onNavigate(Screen.History) },
                         icon = { Icon(Icons.Default.List, contentDescription = null) },
@@ -47,7 +54,7 @@ fun MainScreen(
                     NavigationBarItem(
                         selected = screen == Screen.Budget,
                         onClick = { onNavigate(Screen.Budget) },
-                        icon = { Icon(Icons.Default.DateRange, contentDescription = null) },
+                        icon = { Icon(Icons.Default.Settings, contentDescription = null) },
                         label = { Text("Budget") }
                     )
                 }
@@ -64,6 +71,7 @@ fun MainScreen(
         Box(Modifier.padding(padding)) {
             when (screen) {
                 Screen.Today -> TodayScreen(repository, onNavigate)
+                Screen.Calendar -> CalendarScreen(repository)
                 Screen.History -> HistoryScreen(repository, snackbarHostState, onDataChanged)
                 Screen.Budget -> BudgetScreen(repository, snackbarHostState, onDataChanged)
                 is Screen.QuickAdd -> QuickAddScreen(

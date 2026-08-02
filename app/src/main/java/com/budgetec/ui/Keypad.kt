@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,9 +44,9 @@ fun Keypad(value: String, onValueChange: (String) -> Unit) {
                         modifier = Modifier
                             .weight(1f)
                             .padding(vertical = 4.dp),
-                        shape = MaterialTheme.shapes.medium,
+                        shape = RoundedCornerShape(14.dp),
                         color = MaterialTheme.colorScheme.surface,
-                        shadowElevation = 1.dp
+                        shadowElevation = 2.dp
                     ) {
                         Text(
                             text = key,

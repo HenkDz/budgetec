@@ -36,6 +36,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -47,10 +48,10 @@ import com.budgetec.util.AmountLogic
 import com.budgetec.util.Formatters
 import kotlinx.coroutines.launch
 
-private val BillColors = mapOf(
-    2000 to Color(0xFF3B82F6),
-    1000 to Color(0xFF10B981),
-    500 to Color(0xFF8B5CF6)
+private val BillBrushes = mapOf(
+    2000 to Brush.verticalGradient(listOf(Color(0xFF1E40AF), Color(0xFF3B82F6))),
+    1000 to Brush.verticalGradient(listOf(Color(0xFF065F46), Color(0xFF10B981))),
+    500 to Brush.verticalGradient(listOf(Color(0xFF5B21B6), Color(0xFF8B5CF6)))
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -113,11 +114,15 @@ fun QuickAddScreen(
             Text("How did you pay?", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(12.dp))
 
-            BillColors.forEach { (denomination, color) ->
+            BillBrushes.forEach { (denomination, brush) ->
                 Card(
                     onClick = { bill = denomination },
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
-                    colors = CardDefaults.cardColors(containerColor = color)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 5.dp)
+                        .background(brush, RoundedCornerShape(16.dp)),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
@@ -135,6 +140,7 @@ fun QuickAddScreen(
             Card(
                 onClick = { customMode = true },
                 modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
             ) {
@@ -151,9 +157,12 @@ fun QuickAddScreen(
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (bill != null) BillColors[bill] ?: Color.Gray else MaterialTheme.colorScheme.surface
-                    )
+                    modifier = Modifier.background(
+                        BillBrushes[bill] ?: Brush.verticalGradient(listOf(Color(0xFF374151), Color(0xFF6B7280))),
+                        RoundedCornerShape(12.dp)
+                    ),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.Transparent)
                 ) {
                     Text(
                         text = if (bill != null) "Paid with $bill DZD" else "Custom amount",

@@ -39,7 +39,10 @@ A personal Android spending tracker for a single user in Algeria (DZD) with the 
 ### Categories
 Fixed preset list (no CRUD): **Food, Transport, Home, Phone, Health, Other**. Stored as plain strings.
 
-## 4. Screens (bottom nav: Today · History · Budget)
+## 4. Screens (bottom nav: Today · Calendar · History · Budget)
+
+### 4.0 Visual style (added 2026-08-02)
+Approved mockup look: bill buttons use vertical gradients (2000: #1E40AF→#3B82F6, 1000: #065F46→#10B981, 500: #5B21B6→#8B5CF6) with 16dp corners; the budget card uses a green gradient (#10B981→#047857); keypad keys are 14dp rounded with soft shadow; transaction rows are 16dp rounded. (Glance 1.1 widgets cannot render gradients — flat colors there.)
 
 ### 4.1 Today (home)
 - Budget card: month name, **left** (big), budget & spent figures, progress bar (spent/budget). If no budget set for the month, a "Set budget" prompt card instead (spending still tracked).
@@ -67,6 +70,12 @@ Two entry paths:
 ### 4.3 History
 - All transactions grouped by day, month navigation (‹ month ›), each row: category icon/dot, name (category or "Cashout"), time/date, amount.
 - Long-press a row → bottom sheet: **edit** (amount, category, note — not type) or **delete** (with confirmation).
+
+### 4.3b Calendar (added 2026-08-02)
+- Month grid, weeks start Sunday, ‹ month › navigation capped at the current month.
+- Each day cell shows the day number (today circled in the primary color) and the day's **total spend** beneath it in small text (blank if 0).
+- Tapping a day highlights it and shows that day's transactions below the grid with a "Day · total DZD" header; tapping again deselects.
+- Reuses `TransactionRow` for entries; totals computed from all loaded transactions (no extra queries).
 
 ### 4.4 Budget
 - Current month: budget amount, spent, left, progress bar; edit budget (mid-month changes allowed).
