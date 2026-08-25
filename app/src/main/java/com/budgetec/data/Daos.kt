@@ -30,6 +30,24 @@ interface TransactionDao {
 }
 
 @Dao
+interface CategoryDao {
+    @Query("SELECT * FROM categories ORDER BY parentId IS NOT NULL, name COLLATE NOCASE")
+    fun all(): Flow<List<Category>>
+
+    @Query("SELECT * FROM categories ORDER BY parentId IS NOT NULL, name COLLATE NOCASE")
+    suspend fun allOnce(): List<Category>
+
+    @Query("SELECT * FROM categories WHERE name COLLATE NOCASE = :name AND ((parentId = :parentId) OR (parentId IS NULL AND :parentId IS NULL)) LIMIT 1")
+    suspend fun byName(name: String, parentId: Long?): Category?
+
+    @Insert
+    suspend fun insert(category: Category): Long
+
+    @Insert
+    suspend fun insertAll(categories: List<Category>)
+}
+
+@Dao
 interface BudgetDao {
     @Query("SELECT * FROM budgets WHERE yearMonth = :yearMonth")
     fun byMonth(yearMonth: String): Flow<Budget?>

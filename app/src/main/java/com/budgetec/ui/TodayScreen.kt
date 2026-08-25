@@ -192,7 +192,7 @@ fun TransactionRow(tx: Transaction) {
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .background(CategoryColors[tx.category] ?: Color(0xFF6B7280), CircleShape),
+                    .background(categoryColor(tx.category.orEmpty()), CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Text(

@@ -18,6 +18,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -54,6 +55,7 @@ fun BudgetScreen(
     var allBudgets by remember { mutableStateOf(emptyList<Budget>()) }
     val scope = rememberCoroutineScope()
     var showEdit by remember { mutableStateOf(false) }
+    var showCategories by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) { allBudgets = repository.allBudgetsOnce() }
 
@@ -94,6 +96,11 @@ fun BudgetScreen(
         Spacer(Modifier.height(8.dp))
         Button(onClick = { showEdit = true }, modifier = Modifier.fillMaxWidth()) {
             Text(if (budget == null) "Set budget" else "Edit budget", fontWeight = FontWeight.Bold)
+        }
+
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = { showCategories = true }, modifier = Modifier.fillMaxWidth()) {
+            Text("Manage categories")
         }
 
         Spacer(Modifier.height(20.dp))
@@ -138,6 +145,10 @@ fun BudgetScreen(
             },
             dismissButton = { TextButton(onClick = { showEdit = false }) { Text("Cancel") } }
         )
+    }
+
+    if (showCategories) {
+        CategoryManagerSheet(repository = repository, onDismiss = { showCategories = false })
     }
 }
 

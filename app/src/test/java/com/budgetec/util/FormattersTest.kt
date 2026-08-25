@@ -11,6 +11,7 @@ class FormattersTest {
         assertEquals("250", Formatters.formatDzd(250))
         assertEquals("1,000,000", Formatters.formatDzd(1000000))
         assertEquals("0", Formatters.formatDzd(0))
+        assertEquals("-850", Formatters.formatDzd(-850))
     }
 
     @Test
@@ -43,5 +44,20 @@ class FormattersTest {
     @Test
     fun `month label`() {
         assertEquals("August 2026", Formatters.monthLabel("2026-08"))
+    }
+
+    @Test
+    fun `date spend keeps the current local time on the selected day`() {
+        val zone = java.time.ZoneId.systemDefault()
+        val now = java.time.LocalDate.of(2026, 8, 12)
+            .atTime(18, 42)
+            .atZone(zone)
+            .toInstant().toEpochMilli()
+
+        val selected = Formatters.epochAtDateWithCurrentTime(java.time.LocalDate.of(2026, 8, 2), now)
+        val local = java.time.Instant.ofEpochMilli(selected).atZone(zone)
+
+        assertEquals(java.time.LocalDate.of(2026, 8, 2), local.toLocalDate())
+        assertEquals(java.time.LocalTime.of(18, 42), local.toLocalTime())
     }
 }

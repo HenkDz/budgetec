@@ -6,10 +6,12 @@ import androidx.room.Room
 object AppContainer {
     private lateinit var appContext: Context
     private val db: AppDatabase by lazy {
-        Room.databaseBuilder(appContext, AppDatabase::class.java, "budgetec.db").build()
+        Room.databaseBuilder(appContext, AppDatabase::class.java, "budgetec.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
     }
     val repository: AppRepository by lazy {
-        AppRepository(db.transactionDao(), db.budgetDao())
+        AppRepository(db.transactionDao(), db.budgetDao(), db.categoryDao())
     }
 
     fun init(context: Context) {

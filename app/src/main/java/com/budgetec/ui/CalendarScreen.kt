@@ -16,13 +16,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,7 +48,7 @@ private val WeekDayLabels = listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
 private val DayLabelFormat = DateTimeFormatter.ofPattern("EEEE, MMM d")
 
 @Composable
-fun CalendarScreen(repository: AppRepository) {
+fun CalendarScreen(repository: AppRepository, onAddSpend: (LocalDate) -> Unit) {
     val currentYm = remember { Formatters.monthKeyOf(System.currentTimeMillis()) }
     var ym by remember { mutableStateOf(currentYm) }
     var selectedDay by remember { mutableStateOf<LocalDate?>(null) }
@@ -66,6 +68,10 @@ fun CalendarScreen(repository: AppRepository) {
     val cells = List(leadingBlanks) { 0 } + (1..daysInMonth).toList()
     val today = LocalDate.now()
 
+    LaunchedEffect(ym) {
+        selectedDay = null
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -77,7 +83,7 @@ fun CalendarScreen(repository: AppRepository) {
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { ym = previousMonth(ym) }) {
-                Icon(Icons.Default.KeyboardArrowLeft, contentDescription = "Previous month")
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous month")
             }
             Text(
                 text = Formatters.monthLabel(ym),
@@ -86,7 +92,7 @@ fun CalendarScreen(repository: AppRepository) {
                 style = MaterialTheme.typography.titleMedium
             )
             IconButton(onClick = { if (ym < currentYm) ym = nextMonth(ym) }) {
-                Icon(Icons.Default.KeyboardArrowRight, contentDescription = "Next month")
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next month")
             }
         }
 
@@ -139,21 +145,35 @@ fun CalendarScreen(repository: AppRepository) {
         val selectedDate = selectedDay
         if (selectedDate == null) {
             Text(
-                "Tap a day to see its purchases",
+                "Tap a day to inspect it or add a spend",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         } else {
             val selectedTx = monthTx.filter { dayOfMonth(it.createdAt) == selectedDate.dayOfMonth }
-            Text(
-                text = "${selectedDate.format(DayLabelFormat)} · ${Formatters.formatDzd(selectedTx.sumOf { it.amount })} DZD",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = selectedDate.format(DayLabelFormat),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "${Formatters.formatDzd(selectedTx.sumOf { it.amount })} DZD spent",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                Button(
+                    onClick = { onAddSpend(selectedDate) },
+                    enabled = !selectedDate.isAfter(today),
+                    shape = RoundedCornerShape(12.dp)
+                ) { Text("Add spend") }
+            }
             Spacer(Modifier.height(8.dp))
             if (selectedTx.isEmpty()) {
                 Text(
-                    "No purchases this day",
+                    if (selectedDate.isAfter(today)) "Future days cannot have spends yet" else "No spends this day",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

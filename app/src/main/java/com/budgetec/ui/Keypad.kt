@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.budgetec.util.AmountLogic
 
 @Composable
-fun Keypad(value: String, onValueChange: (String) -> Unit) {
+fun Keypad(value: String, compact: Boolean = false, onValueChange: (String) -> Unit) {
     val rows = listOf(
         listOf("1", "2", "3"),
         listOf("4", "5", "6"),
@@ -52,7 +52,7 @@ fun Keypad(value: String, onValueChange: (String) -> Unit) {
                             text = key,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 14.dp),
+                                .padding(vertical = if (compact) 9.dp else 14.dp),
                             textAlign = TextAlign.Center,
                             fontWeight = FontWeight.SemiBold,
                             style = MaterialTheme.typography.titleLarge

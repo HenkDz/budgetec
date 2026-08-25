@@ -4,6 +4,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import kotlin.math.absoluteValue
 
 object Formatters {
     private val MONTH_LABEL = DateTimeFormatter.ofPattern("MMMM yyyy")
@@ -11,8 +12,12 @@ object Formatters {
     private val DAY = DateTimeFormatter.ofPattern("EEE, MMM d")
 
     /** Manual grouping — locale-independent and deterministic. 41500 -> "41,500". */
-    fun formatDzd(amount: Int): String =
-        amount.toString().reversed().chunked(3).joinToString(",").reversed()
+    fun formatDzd(amount: Int): String {
+        val value = amount.toLong()
+        val sign = if (value < 0) "-" else ""
+        val digits = value.absoluteValue.toString()
+        return sign + digits.reversed().chunked(3).joinToString(",").reversed()
+    }
 
     fun monthKey(year: Int, month: Int): String = "%04d-%02d".format(year, month)
 
@@ -44,4 +49,11 @@ object Formatters {
 
     fun dayEndMillis(epochMillis: Long): Long =
         dayStartMillis(epochMillis) + 24L * 3600 * 1000
+
+    /** Keep the current local clock time while placing a new spend on [date]. */
+    fun epochAtDateWithCurrentTime(date: LocalDate, nowMillis: Long = System.currentTimeMillis()): Long {
+        val zone = ZoneId.systemDefault()
+        val currentTime = Instant.ofEpochMilli(nowMillis).atZone(zone).toLocalTime()
+        return date.atTime(currentTime).atZone(zone).toInstant().toEpochMilli()
+    }
 }
